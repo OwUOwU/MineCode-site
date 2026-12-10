@@ -11,9 +11,9 @@ Plain HTML and CSS, with no build step and no outside files, so it keeps working
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: vision, team, code, report link, presentation |
+| `index.html` | Home page: vision, team, code, report link |
 | `report.html` | The current project report (proposal) |
 | `style.css` | All styles |
-| `assets/` | Game screenshots, slide images, slides as PDF and PowerPoint |
+| `assets/` | Game screenshots |
 
 To update: edit the files, commit and push to `main`. The site updates within a minute or two.
