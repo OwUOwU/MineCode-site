@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Report · MineCode</title>
+  <meta name="description" content="MineCode Milestone 3 report: vision, background, design norms, success criteria, architecture, testing and evaluation.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MineCode</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#vision">Vision</a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#code">Code</a>
+        <a href="report.html" aria-current="page">Report</a>
+        <a href="index.html#presentation">Presentation</a>
+        <a class="out" href="https://mine-code-one.vercel.app">Play MineCode</a>
+        <a class="out" href="https://computing.calvin.edu/">Calvin Computer Science</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="report">
+      <div class="wrap prose">
+        <h1>MineCode</h1>
+        <p class="subtitle">Milestone 3 Report · A Gamified Supplemental Learning Platform Aligned with Calvin University's CS 112 Curriculum<br>John Zhan and Ben Li · CS/DATA 396, Fall 2026 · November 26, 2026</p>
+
+        <h2 id="vision-statement">Vision Statement</h2>
+        <p>MineCode is a web-based platform designed for students in Calvin University’s CS 112 course and anyone else looking for a tool to practice C++. Its interactive coding game helps learners apply programming concepts through self-paced challenges. As a supplement to traditional programming assignments and practice exercises, MineCode lets learners write and run authentic C++ code directly from their browser and see how their code affects the game world.</p>
+        <h2 id="background">Background</h2>
+        <p>MineCode was inspired mainly by two educational experiences, Codédex and the programming activities in Minecraft Education. The team was interested in how these platforms make programming feel more approachable by connecting lessons to challenges, progression, and meaningful actions. We wanted to develop a supplemental environment in which CS 112 students could practice authentic C++ and see their code produce visible results. World 1, Basic Syntax, uses a farm setting, where code can activate signs, operate equipment, and control a rover. World 2 uses a delivery mission aboard a space station to make changes in arrays and pointers visible [11].</p>
+        <h3>Related Platforms and Prior Work</h3>
+        <p>Codédex provides interactive programming courses organized into lessons, exercises, and coding challenges. It incorporates gamification elements such as customizable characters, experience points (XP), and badges to encourage continued learning [1]. Its combination of structured instruction and game-like progression inspired MineCode’s approach to making programming practice more engaging.</p>
+        <p>Minecraft Education offers programming activities through Code Builder, including lessons that use MakeCode to control an in-game Agent. In the “Build with the agent” lesson, students program the Agent to complete increasingly difficult construction tasks and observe the results within the Minecraft world [2]. This approach influenced our goal of connecting written code to visible actions in an interactive environment. MineCode applies that idea to C++ programs aligned with Calvin University’s CS 112 curriculum.</p>
+        <p>CodeCombat is another established educational programming game in which players write code to control characters and complete challenges. Its documentation identifies Python, JavaScript, and C++ as supported languages, with C++ listed as available to subscribers [3, 4]. MineCode aims to distinguish itself through its course-specific learning objectives, supplemental role in CS 112, and integration of C++ programming with interactive game scenarios.</p>
+        <p>CodinGame offers programming puzzles, games, and algorithmic challenges that allow users to practice coding and problem-solving skills [5]. Its approach demonstrates how automated evaluation and progressively challenging exercises can support programming practice. MineCode follows a more focused learning progression based on the foundational concepts taught in CS 112.</p>
+        <p>CheckiO provides game-like programming challenges using Python and TypeScript. Its website also describes how instructors use the platform as an additional resource for students to practice concepts introduced in their courses [6]. This supplemental educational model is particularly relevant to MineCode, which is intended to complement traditional lectures, labs, and assignments.</p>
+        <p>MineCode draws on these platforms by connecting C++ practice to actions students can see in the game. Research on automated programming feedback also raises an important design question. In a review of 101 programming tools, Keuning, Jeuring, and Heeren found that feedback often identified an error but gave students less guidance about what to try next [16]. In MineCode’s The Loading Arm, a student who copies a parcel and leaves it in both slots can compare the starting rack with the result of their code. The game then asks what should remain in the original slot. This gives the student a specific part of the program to reconsider on the next attempt [11].</p>
+        <h2 id="normative-and-ethical-considerations">Normative and Ethical Considerations</h2>
+        <p><strong>Academic Integrity:</strong> If a future AI assistant provides direct code solutions, students may rely on it to complete challenges instead of learning the underlying concepts. This could undermine the learning goals of CS 112. In the current game, students write their own code, can consult authored hints after an attempt, and can view a model solution after completing a World 1 level.</p>
+        <p><strong>AI Reliability:</strong> If an AI assistant provides incorrect or misleading programming advice, students could develop incorrect concepts or poor programming habits. Any future AI analysis of student progress will need to be checked against the student’s attempts and the concepts taught in CS 112.</p>
+        <p><strong>Student Well-being:</strong> Because MineCode is designed to be engaging, students may spend extended periods using the platform to progress through levels and story content. Periodic reminders to take a break remain a proposed feature.</p>
+        <h2 id="design-norms-in-practice">Design Norms in Practice</h2>
+        <p>We use Calvin’s eight design norms for technology to examine how MineCode fits into CS 112 and how its design affects students as they practice, receive feedback, and revise their work [10].</p>
+        <p><strong>Cultural appropriateness.</strong> We organized MineCode’s optional missions around topics students already study in CS 112. World 1 gives students practice with loops and functions on the farm, and World 2 uses space-station missions to practice arrays and pointers. Students can choose a mission that complements what they are learning in class [11].</p>
+        <p><strong>Transparency.</strong> After students select Compile &amp; Run, the editor displays compiler messages separately from the level checklist. Students can see whether their C++ compiled and, if it did, which mission goals their program met [11].</p>
+        <p><strong>Social.</strong> In World 1, students run their own code before opening a hint. That first attempt gives a student and a classmate or instructor something concrete to discuss together. They can look at the code, compare what happened on screen with what the student expected, and talk through the next change. A model solution becomes available after the student passes the level [11].</p>
+        <p><strong>Stewardship.</strong> The level menu lets students open a coding mission directly. A student with ten minutes to review loops can go straight to a loop exercise and leave optional activities, such as tending crops or upgrading the homestead, for another time [11].</p>
+        <p><strong>Delightful harmony.</strong> In the delivery rover missions, each moveForward() call moves the rover one tile. Students plan a route in C++ and watch the rover follow their commands in order. The same sequence that completes the delivery also makes the programming concept visible [11].</p>
+        <p><strong>Justice.</strong> In World 2’s A Full Cargo Row, students can exchange two parcels by using a temporary variable or by calling std::swap. Both approaches earn the same credit because the level checks whether the parcels traded places and the rest of the rack stays intact [11].</p>
+        <p><strong>Caring.</strong> The Turning Corners mission saves a checkpoint after the first rover route. Students can stop there and return to the second route without repeating work they have already completed [11, 12].</p>
+        <p><strong>Trust.</strong> In The Loading Arm, MineCode tests the student’s function on three different cargo racks. A pass means that on all three racks, the parcel reached its destination, its original slot was emptied, and the other parcels stayed in place. When a test fails, students can compare their rack with the expected result and see which slot differs [11].</p>
+        <h2 id="success-criteria-fall-2026">Success Criteria (FALL 2026)</h2>
+        <h3>C++ Learning Content</h3>
+        <p><strong>Minimum:</strong> The platform supports at least 4 foundational C++ concepts covered in CS 112 through playable challenges.</p>
+        <p><strong>Stretch:</strong> The platform supports 6 or more concepts with multiple challenges for each.</p>
+        <p><strong>Milestone 1 update:</strong> Students could practice basic C++ output in the browser. They could write a short program with cout, run it, and change the message to see how their edit affected the output.</p>
+        <p><strong>Milestone 2 update:</strong> We built 43 farm exercises across six areas covering input and output, command sequences, decisions, loops, functions, and arrays. Students could use cout to put a message on a farm sign or put movement calls in order to drive a rover [11, 13].</p>
+        <p><strong>Milestone 3 update:</strong> We combined related exercises into 37 World 1 missions while retaining all 43 activities. Students can now write a sign message and then debug its second message in the same mission. We also added 18 World 2 levels where students move cargo between array slots, check grid boundaries, and use pointers to change relay settings [11, 15].</p>
+        <h3>C++ Code Execution</h3>
+        <p><strong>Minimum:</strong> Students can write, submit, and execute C++ code in the web editor and receive a clear result or error message.</p>
+        <p><strong>Stretch:</strong> The system provides useful feedback for common errors without requiring students to leave the platform.</p>
+        <p><strong>Milestone 1 update:</strong> We connected the Monaco editor to Judge0 through an Express server. Students could select Run Code to compile and execute their C++ and read the program output, compiler errors, or runtime errors in the browser.</p>
+        <p><strong>Milestone 2 update:</strong> We connected the compiler to the farm levels through a Next.js route that submitted a level’s tests together. One click could test the same if statement with several sensor readings and show which readings produced the expected machine response [11, 13].</p>
+        <p><strong>Milestone 3 update:</strong> We extended Compile &amp; Run to World 2. In The Loading Arm, one submission tests the student’s function on three different cargo racks. Students can select a test to compare the starting rack with their result. A failed test also shows the expected rack so they can identify which slot to fix [11].</p>
+        <h3>Playable Game Loop</h3>
+        <p><strong>Minimum:</strong> Students can complete at least 3 connected levels using their own C++ code, with gameplay responding to their code and progression being saved.</p>
+        <p><strong>Stretch:</strong> Students can complete a larger sequence of levels with multiple types of challenges and game interactions.</p>
+        <p><strong>Milestone 1 update:</strong> A student could edit a program, run it, inspect the output, and try a revision. Each attempt ended at the output window. Connected missions and saved level progress were still planned.</p>
+        <p><strong>Milestone 2 update:</strong> We added six farm maps where students could walk to a challenge, edit its C++, run it, and watch the result. In rover levels, movement calls replayed one step at a time. The browser recorded completed levels so players could return to their progress [11, 13].</p>
+        <p><strong>Milestone 3 update:</strong> We added checkpoints within multi-stage missions. In Turning Corners, students can finish the first rover route, leave, and return to the second route. Signing in now synchronizes saved code, completed levels, and stage progress through Supabase so a student can continue on another device [11].</p>
+        <h3>AI Learning Assistant (Deferred for Fall 2026)</h3>
+        <p>At Milestone 1, we established six criteria with minimum and stretch targets [13]. Five remain active for Fall 2026. We deferred the AI learning assistant to prioritize playable C++ levels. Its original targets are included below to document the change in scope. AI-assisted analysis of student progress remains planned for later.</p>
+        <p>For the next round of student testing, we propose two checks for the stretch targets. For code execution, we will record whether a student can use feedback in the editor to correct a compilation error and revise a program that runs but misses its level objective. For the game loop, we will record whether a student completes more than three connected levels involving at least two kinds of interaction, such as writing a message on a farm sign and driving the rover.</p>
+        <p><strong>Minimum:</strong> The AI assistant can provide contextual hints about a student's code without directly providing the solution.</p>
+        <p><strong>Stretch:</strong> The AI can identify common programming issues and provide increasingly specific hints based on the student's attempts.</p>
+        <p><strong>Milestone 1 update:</strong> We defined the intended role of the assistant. It would give a conceptual hint about a student’s code and leave the solution for the student to write. The working prototype offered compiler messages.</p>
+        <p><strong>Milestone 2 update:</strong> We added optional hints written for each farm level. After running their code once, students could reveal one hint at a time, from a general direction to a specific clue. Passing a level unlocked a model solution [11].</p>
+        <p><strong>Milestone 3 update:</strong> In World 2, the game now uses the student’s program output to select a hint written by the team. For example, if the same parcel appears in two slots in The Loading Arm, the game asks what should remain in the original slot [11]. The AI learning assistant remains planned for later development.</p>
+        <h3>Usability and Engagement</h3>
+        <p><strong>Minimum:</strong> At least 5 students can complete a basic Minecode level without significant assistance and can identify the goal, write code, run it, and understand the resulting feedback.</p>
+        <p><strong>Stretch:</strong> At least 80% of testers report that the game-based approach makes practicing C++ more engaging than a traditional practice exercise.</p>
+        <p><strong>Milestone 1 update:</strong> We put a syntax-highlighted editor, a Run Code button, and the program output on one screen. A beginner could type, run, and revise a short program without leaving the browser.</p>
+        <p><strong>Milestone 2 update.</strong> We kept the whole C++ program visible, marked editable lines in green, and fixed selection highlighting. We also made level numbers easier to read. Green and red test buttons showed which cases passed or failed, and an arrow marked the case the student was viewing [11, 13].</p>
+        <p><strong>Milestone 3 update.</strong> We added the Training Yard tutorial to show first-time players how to open a level, where to type, and how to run their program. Completing lessons now earns stars, badges, and items students can use in the homestead [11].</p>
+        <h3>Code Quality Feedback</h3>
+        <p><strong>Minimum:</strong> The system can identify and provide feedback on at least 2 targeted programming practices, such as meaningful variable names, comments, or basic safety checks.</p>
+        <p><strong>Stretch:</strong> Testing shows that students improve at least one of these practices after receiving feedback from the system.</p>
+        <p><strong>Milestone 1 update:</strong> A student could use the compiler’s error message to correct invalid C++ and run it again. Feedback about naming, comments, and basic safety checks was still a design goal.</p>
+        <p><strong>Milestone 2 update:</strong> An indentation bonus was added with a tip identifying the line to fix. For example, the checker prompted students to move a statement onto a new line after an opening brace. In farm array levels, an invalid index also stopped the run and showed the valid range [11].</p>
+        <p><strong>Milestone 3 update:</strong> We extended safety feedback to World 2. In 2.2.4, a failed move past the deck edge prompts students to check the row and column before reading the grid. If a missing relay ID stops the program in 2.4.2, the feedback asks whether the student checked for nullptr before using the pointer [11].</p>
+        <h2 id="system-architecture">System Architecture</h2>
+        <p>MineCode is a Next.js 16 application written in TypeScript with React 19. Students edit C++ in Monaco. We keep the surrounding program visible and mark which lines the student can change. Selecting Compile &amp; Run sends the program to the Next.js execution route at /api/run, which submits it to Judge0. Judge0 compiles and runs the C++ and returns output or an error. The game uses the output to update the board and evaluate the level [7–9, 11].</p>
+        <p>The database stores player saves in Supabase. A progress record associates a user and a save key with its data and update time. Separate keys hold completed levels, saved code, positions, settings, and stage progress. Signed-in players can synchronize those saves across computers. Guest play uses browser storage on the current device [11].</p>
+        <h2 id="development-process">Development Process</h2>
+        <p>Our plan called for each team member to spend at least six hours per week on individual work outside team meetings [13]. Our current schedule counts the three to four hours we work together on Saturdays toward a weekly total of at least six hours per person. We complete the remaining hours individually. Every Thursday from 2:45 to 3:15 p.m., we meet with our advisor to review progress, discuss testing, and consider design decisions.</p>
+        <p>We track tasks through GitHub issues and a Kanban board. John documents learning objectives and expected level behavior and reviews pull requests. Ben leads implementation and testing. During our Saturday sessions, we review the implementation against the level design. Since October, our work has shifted from connecting the editor to the game to building World 2, saving player progress, and revising levels that students found unclear.</p>
+        <h2 id="testing-and-challenges">Testing and Challenges</h2>
+        <p>Vitest covers level rules, feedback, and components. Playwright covers browser interactions and API behavior. On November 25, we ran TypeScript checking and Vitest against the November 19 source snapshot identified by commit 646c2521 [11]. TypeScript checking passed. Vitest reported 1,140 passing tests, 50 skipped tests, and 23 marked for future work. Most automated tests use simulated compiler responses. A separate smoke-test suite can exercise the live compiler.</p>
+        <p>At Milestone 2, the website remained accessible while a GitHub/Vercel check was failing. The cause of that check was undetermined. Both November 25 gameplay demonstrations ran on the deployed site [13, 14].</p>
+        <h2 id="world-1-and-the-core-game-loop">World 1 and the Core Game Loop</h2>
+        <p>By Milestone 2, the team had developed the initial editor-and-code-execution proof of concept into a farm-themed game prototype. Students can encounter level instructions, modify C++ in Monaco, submit code for execution, and receive level feedback linked to on-screen farm activities [13].</p>
+        <p>Students write to a farm sign, drive a delivery rover, operate machines with conditions, water plots with loops, define reusable functions, and process field data in arrays. The redesign combines related exercises into stages of one mission. For example, Turning Corners saves the first checkpoint before a student starts the second route. The current registry contains 37 selectable levels, plus a separate tutorial [11].</p>
+        <h2 id="world-2-and-the-database">World 2 and the Database</h2>
+        <p>Our two largest additions since Milestone 2 are the completed World 2 implementation and the database for player accounts and saved progress. World 2 follows a courier making a delivery to Kepler Station. Departure Dock has four one-dimensional array levels. The Silent Station has five levels on two-dimensional arrays and bounds. The Relay Room has five pointer levels, and the Observatory has four levels that combine arrays, pointers, structures, and nested loops [11].</p>
+        <p>In The Loading Arm, the student must move a parcel from slot 1 to slot 2 and empty the original slot. Clearing slot 1 first would lose the parcel. In the November 25 demo, a solution that copied the value first passed all three cargo tests [14].</p>
+        <h2 id="interface-and-level-refinements">Interface and Level Refinements</h2>
+        <p>At Milestone 2, we fixed text selection, code indentation, font readability, terminology, and the display of level-test results. Since then, we have clarified instructions and revised level stages. The code list gives students a place to look up commands they have unlocked. The homestead adds crops, upgrades, and a programmable rover.</p>
+        <p>The Training Yard addresses our advisor’s concern about making MineCode easier for a beginner to start. It guides a new player through opening a challenge, editing the marked lines, and running the program [11]. We also invited students to test World 1. Our first reviewer found the tutorial easy to follow, then identified a problem in Level 1.2.1. The road artwork made it difficult to predict how far one call to moveForward() would take the rover. Clearer tile boundaries are therefore a specific improvement we can test with the next player [12].</p>
+        <p>The November snapshot carries the week-based label v0.8.0. The November 7 changelog records v0.2.0 as the first formally numbered baseline [11].</p>
+        <h2 id="advisor-feedback-after-milestone-2">Advisor Feedback after Milestone 2</h2>
+        <p>Our advisor said the functions and levels they saw were working as intended. They suggested improving the interface, testing with more students, and making levels easier for a beginner to start. They also raised the possibility of using MineCode in a lab and liked the unlockable play area, while wondering how much time students might spend there.</p>
+        <h2 id="results-and-current-limitations">Results and Current Limitations</h2>
+        <p>In World 1, Level 1.2.1 asks the student to stop the rover on a marked tile. Each call to moveForward() moves it one tile in the direction it faces. The flag is three tiles from the starting point. Figures 3 and 4 show the same run on the deployed game on November 25 [14].</p>
+        <p>Two other runs show why the feedback matters. Removing a semicolon produced a compiler error. Two valid movement calls left the rover one tile short and prompted the student to count the remaining tiles. The successful run retained its completion record after the page reloaded.</p>
+        <h2 id="student-testing-and-evaluation-against-the-success-criteria">Student Testing and Evaluation Against the Success Criteria</h2>
+        <p>We invited students to try World 1 voluntarily. The eight-question survey asked about programming background, areas attempted, clarity, usefulness, enjoyment, likely use outside class, problems, and suggested improvements. We suggested 20–25 minutes of exploration and welcomed responses even from players who stopped early [12].</p>
+        <h3>World 1 Student Review</h3>
+        <p>At the completion of Milestone 3 report, we received one complete student review. One student currently taking CS 112 reported completing all of World 1. They rated the level goals very easy to understand, found the practice extremely useful and enjoyable, and said they would be very likely to return for optional practice. They specifically highlighted the debugging exercises, the code list for recalling syntax, and the checkpoint that saved progress between the two rover stages [12].</p>
+        <p>Four examples from the review show where instructions or level checks need attention [12].</p>
+        <p><strong>1.2.1 · Rover movement.</strong> The road did not show clearly how far one moveForward() would travel. We will revisit the tile boundaries and check whether a new player can predict the stopping point before running the code.</p>
+        <p><strong>1.3.1 · Sensor inputs and output.</strong> The reviewer could not tell where the input values came from and reported a failed check when endl was omitted. We will explain how test cases supply the values and compare equivalent output formats against the lesson’s objective.</p>
+        <p><strong>1.4.1 · Tractor and flag.</strong> The reviewer saw a test pass before the tractor finished on the flag. We will reproduce that sequence and compare the final board position with the checklist condition.</p>
+        <p><strong>1.6.Final · Function parameters.</strong> The reviewer reported that changing waterRow(int row[], int size) to waterRow(int size, int row[]) caused the function-call check to fail. We will test both parameter orders with matching calls.</p>
+        <h3>Evaluation Against the Fall Rubric</h3>
+        <p>World 1 meets the learning-content stretch target by covering six foundational topics with multiple challenges in each [11]. The deployed rover demonstration meets the code-execution minimum and shows two distinct forms of feedback. A missing semicolon produced a compiler message. A program that compiled but stopped one tile short prompted the student to count the remaining tiles [14]. The student’s reported World 1 completion and their comments about the saved rover checkpoint also support the game-loop stretch target of completing a longer sequence with several kinds of interaction [12].</p>
+        <p>Our usability minimum calls for five students to complete a basic level without significant assistance. We have one reported World 1 completion. The survey measured enjoyment and willingness to return, but it did not ask how much help the student received or whether MineCode was more engaging than traditional C++ practice. The next survey should ask both questions so we can evaluate the five-student minimum and the 80% engagement target. World 2 also awaits student testing [12].</p>
+        <p>The game meets the code-quality implementation minimum by giving feedback on indentation and on basic safety checks, including array bounds and null pointers [11]. To evaluate the stretch target, we need to compare a student’s first attempt with the revision they make after receiving a specific prompt. That comparison would show whether the student corrected the targeted practice.</p>
+        <h2 id="conclusion-and-next-steps">Conclusion and Next Steps</h2>
+        <p>MineCode has grown from an editor prototype into two playable worlds with C++ execution, visible game responses, and saved progress. Our fall priority is to complete as much level design and implementation as time allows. We are aiming to finish the design and have World 3, on dynamic arrays, playable by Thursday, December 3, 2026 [15]. The immediate work on World 1 is to resolve unclear instructions and level checks, then use additional independent reviews to see whether students can complete the same tasks more easily.</p>
+        <h2 id="team-contributions">Team Contributions</h2>
+        <p>John Zhan led project documentation, organized the GitHub board, reviewed pull requests, and documented learning objectives and level designs. Ben Li led software implementation, game maps, and automated tests, including unit and API tests. We worked together on the original editor and compiler integration and shared responsibility for World 2 and the database.</p>
+        <h2 id="milestone-3-specific-section">Milestone 3 Specific Section</h2>
+        <h3>Brief Update since Milestone 2</h3>
+        <p>Since Milestone 2, we implemented all 18 World 2 levels and added account-based saves so students can resume their code and level progress on another device. We also combined related World 1 exercises into multi-stage missions and received level-by-level feedback from a CS 112 student who reported completing World 1 [11, 12].</p>
+        <h3>Reflection on the Success Criteria</h3>
+        <p>At Milestone 2, we could demonstrate a farm challenge that responded to a student’s C++ program. By Milestone 3, World 1 met our six-topic content stretch target, and one CS 112 student had reported completing the full world [11–13]. That review also showed why completion alone tells us only part of the story. In one tractor challenge, the game awarded credit before the tractor reached the flag [12]. Our next evaluation needs to check both whether the score matches what the program did and whether the feedback helps a student improve a second attempt.</p>
+        <h2 id="acknowledgments">Acknowledgments</h2>
+        <p>We thank our faculty advisor for the weekly design reviews and the CS 112 volunteer for the detailed level-by-level feedback.</p>
+
+        <h2 id="references">References</h2>
+        <ol class="refs">
+          <li>Codédex. “Start Your Coding Adventure.” Accessed October 28, 2026. <a href="https://www.codedex.io/">https://www.codedex.io/</a>.</li>
+          <li>Tor E. Enne. “Build with the Agent.” Minecraft Education. Updated February 24, 2022. Accessed October 28, 2026. <a href="https://education.minecraft.net/en-us/lessons/build-with-the-agent">https://education.minecraft.net/en-us/lessons/build-with-the-agent</a>.</li>
+          <li>CodeCombat. “What Is CodeCombat?” Updated March 21, 2023. Accessed October 28, 2026. <a href="https://codecombat.zendesk.com/hc/en-us/articles/4410481859095-What-is-CodeCombat">https://codecombat.zendesk.com/hc/en-us/articles/4410481859095-What-is-CodeCombat</a>.</li>
+          <li>CodeCombat. “What Programming Languages Does CodeCombat Offer?” Updated November 4, 2021. Accessed October 28, 2026. <a href="https://codecombat.zendesk.com/hc/en-us/articles/4412274094487-What-programming-languages-does-CodeCombat-offer">https://codecombat.zendesk.com/hc/en-us/articles/4412274094487-What-programming-languages-does-CodeCombat-offer</a>.</li>
+          <li>CodinGame. “Practice Coding with Fun Programming Challenges.” Accessed October 28, 2026. <a href="https://www.codingame.com/training">https://www.codingame.com/training</a>.</li>
+          <li>CheckiO. “Coding Games for Beginners and Advanced Programmers.” Accessed October 28, 2026. <a href="https://checkio.org/">https://checkio.org/</a>.</li>
+          <li>Microsoft. Monaco Editor. GitHub repository. Accessed October 28, 2026. <a href="https://github.com/microsoft/monaco-editor">https://github.com/microsoft/monaco-editor</a>.</li>
+          <li>Next.js. “Route Handlers.” Next.js Documentation. Updated August 27, 2026. Accessed October 28, 2026. <a href="https://nextjs.org/docs/app/getting-started/route-handlers">https://nextjs.org/docs/app/getting-started/route-handlers</a>.</li>
+          <li>Judge0. Judge0 CE API Docs. Documentation for version 1.13.1. Accessed October 28, 2026. <a href="https://ce.judge0.com/docs">https://ce.judge0.com/docs</a>.</li>
+          <li>Calvin University. Summary of “Design Norms” for Technology. Course handout. Accessed November 25, 2026. <a href="https://cs.calvin.edu/activities/books/shaping_a_digital_world/norms.pdf">https://cs.calvin.edu/activities/books/shaping_a_digital_world/norms.pdf</a>.</li>
+          <li>John Zhan and Ben Li. MineCode. Source snapshot distributed as MineCode v0.8.0.zip, November 19, 2026. Commit 646c25219a6e056056a98ed70e4b5e92389ca3d7. Project repository · Verified revision in the private team fork.</li>
+          <li>MineCode project team. MineCode — World 1 Feedback. Survey instrument and one CS 112 volunteer’s level-by-level review. Calvin University, November 2026.</li>
+          <li>John Zhan and Ben Li. MineCode Milestone 1 Report (September 2026) and MineCode Milestone 2 Report (October 28, 2026). CS/DATA 396, Calvin University.</li>
+          <li>John Zhan and Ben Li. MineCode. Web application. Gameplay demonstrations of World 1, Level 1.2.1, and World 2, Level 2.1.1, November 25, 2026. <a href="https://mine-code-one.vercel.app/">https://mine-code-one.vercel.app/</a>.</li>
+          <li>John Zhan and Ben Li. Minecode Complete Document v0.2.0. Project meeting notes and world design specifications. CS/DATA 396, Calvin University, November 2026.</li>
+          <li>Hieke Keuning, Johan Jeuring, and Bastiaan Heeren. “A Systematic Literature Review of Automated Feedback Generation for Programming Exercises.” ACM Transactions on Computing Education, vol. 19, no. 1, article 3, September 2018. <a href="https://doi.org/10.1145/3231711">https://doi.org/10.1145/3231711</a>.</li>
+        </ol>
+
+        <p style="margin-top:40px"><a href="index.html">&larr; Back to the MineCode home page</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MineCode · Senior project by John Zhan and Ben Li · Calvin University, 2026</span>
+      <span><a href="https://computing.calvin.edu/">Department of Computer Science</a> · <a href="https://mine-code-one.vercel.app">Play MineCode</a></span>
+    </div>
+  </footer>
+</body>
+</html>

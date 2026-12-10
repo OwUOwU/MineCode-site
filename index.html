@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MineCode · Senior Project, Calvin University</title>
+  <meta name="description" content="MineCode is a web-based coding game where players write real C++ in the browser to repair a farm, run a space station and train at a sword sect. A Calvin University CS senior project by John Zhan and Ben Li.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MineCode</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#vision">Vision</a>
+        <a href="#team">Team</a>
+        <a href="#code">Code</a>
+        <a href="report.html">Report</a>
+        <a href="#presentation">Presentation</a>
+        <a class="out" href="https://mine-code-one.vercel.app">Play MineCode</a>
+        <a class="out" href="https://computing.calvin.edu/">Calvin Computer Science</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>MineCode</h1>
+          <p class="lede">A coding game where you practice C++ by writing real programs in your browser and watching the game world respond.</p>
+          <a class="button" href="https://mine-code-one.vercel.app">Play MineCode</a>
+          <a class="button ghost" href="report.html">Read the report</a>
+          <p class="meta">Senior project (CS 396) · Calvin University · John Zhan and Ben Li · Advisor: Prof. Victor Norman</p>
+        </div>
+        <img src="assets/shot-worlds.png" alt="MineCode's world select screen with three worlds: Syntax, Arrays and Pointers, and Dynamic Arrays" width="1440" height="900">
+      </div>
+    </div>
+
+    <section id="vision">
+      <div class="wrap">
+        <h2>Vision</h2>
+        <div class="prose">
+          <p>MineCode is a web-based coding game for practicing C++. It started from Calvin University's CS 112 course, and its levels follow the concepts that course teaches, but it is meant for anyone with some computer science background who wants more practice, whether or not they have written C++ before. Players write real C++ in an editor right in the browser, press Compile &amp; Run, and see the result in the game: a sign lights up, a rover drives, cargo moves onto a rack, swords fill a formation.</p>
+          <p>Practice is organized into worlds. Each world has its own map, characters and story, and each level asks for one small program that uses one idea. After every run, MineCode shows the compiler's result and a checklist of what the level checks, so players can see exactly what is still wrong and try again. Levels check what a program actually did, not how it was written, so any correct solution passes. A short tutorial introduces the coding screen, progress is saved in the browser and can be synced to an account, and players can leave comments on any level.</p>
+          <p>Today MineCode has three worlds and 67 levels, from printing a first line of text to managing memory with <code>new[]</code> and <code>delete[]</code>. Next, we plan to add a personal profile page that records each player's progress, finish the maps for the remaining worlds, add more tutorials for people who are new to C++, and use AI to look at players' coding habits and offer suggestions without giving away answers.</p>
+        </div>
+
+        <div class="grid three" style="margin-top:32px">
+          <article class="card shot">
+            <img src="assets/shot-farm.png" alt="World 1 farm map with level signs and a character" width="1440" height="900" loading="lazy">
+            <div class="body">
+              <div class="tag">World 1 · 37 levels</div>
+              <h3>Syntax: Sunny Farm</h3>
+              <p>Output, variables, if statements, loops, functions and arrays, used to get a farm running.</p>
+            </div>
+          </article>
+          <article class="card shot">
+            <img src="assets/shot-space.png" alt="World 2 space station map" width="1440" height="900" loading="lazy">
+            <div class="body">
+              <div class="tag">World 2 · 18 levels</div>
+              <h3>Arrays and Pointers: Kepler Station</h3>
+              <p>1D and 2D arrays, pointers and structs, used to load cargo and run a space station.</p>
+            </div>
+          </article>
+          <article class="card shot">
+            <img src="assets/shot-sect.png" alt="World 3 sword sect map" width="1440" height="900" loading="lazy">
+            <div class="body">
+              <div class="tag">World 3 · 12 levels</div>
+              <h3>Dynamic Arrays: Cloudpeak Sword Sect</h3>
+              <p><code>new[]</code> and <code>delete[]</code>, growing an array, deep copies and the Rule of Three.</p>
+            </div>
+          </article>
+        </div>
+
+        <figure class="figure">
+          <img src="assets/shot-level1.png" alt="A MineCode level: the task on the left, the game scene, the C++ editor and the checklist" width="1440" height="900" loading="lazy">
+          <figcaption>Every level uses the same screen: the task and objective, the game scene, a C++ editor where only the highlighted lines can be changed, and a checklist of what the level checks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="wrap">
+        <h2>Team</h2>
+        <div class="grid two">
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">JZ</div>
+            <div>
+              <h3>John Zhan</h3>
+              <p class="role">Computer Science, Calvin University</p>
+              <p>John designs the levels: what each level's instructions say and what code a player has to write to pass. He also organizes the team's design documents and writes the project's milestone reports.</p>
+            </div>
+          </article>
+          <article class="card person">
+            <div class="avatar" aria-hidden="true">BL</div>
+            <div>
+              <h3>Ben Li</h3>
+              <p class="role">Computer Science, Calvin University</p>
+              <p>Ben writes all of MineCode's code: the game screens and pixel art, the music, the code editor and level checking, accounts and saves, and the live website.</p>
+            </div>
+          </article>
+        </div>
+        <p class="section-intro" style="margin-top:20px">Advisor: Prof. Victor Norman, Department of Computer Science, Calvin University.</p>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>Code</h2>
+        <p class="section-intro">MineCode's source code, tests and documentation are in a private GitHub repository. Our advisor has access; others can ask the team for access.</p>
+        <p><a class="button plain" href="https://github.com/OwUOwU/MineCode">GitHub: OwUOwU/MineCode</a></p>
+
+        <h3 style="margin-top:28px">How it is built</h3>
+        <ul class="stack">
+          <li><strong>Website</strong> Next.js, React and TypeScript</li>
+          <li><strong>Code editor</strong> Monaco, the editor inside VS Code</li>
+          <li><strong>Running C++</strong> Judge0 compiles and runs code with GCC in a sandbox; Compiler Explorer is the backup</li>
+          <li><strong>Accounts and saves</strong> Supabase (PostgreSQL with built-in login)</li>
+          <li><strong>Hosting</strong> Vercel, deployed from GitHub</li>
+          <li><strong>Graphics and sound</strong> SVG pixel art, CSS animation and the Web Audio API; no image or audio files</li>
+          <li><strong>Testing</strong> Vitest unit tests and Playwright end-to-end tests</li>
+          <li><strong>Process</strong> GitHub Flow: feature branches, pull requests and preview sites</li>
+        </ul>
+
+        <figure class="figure">
+          <img src="assets/shot-level3.png" alt="A World 3 level showing the C++ editor, the expected result and the checklist" width="1440" height="900" loading="lazy">
+          <figcaption>A World 3 level. Each trial shows the array before the run, the player's result and the expected result, and the game tracks every <code>new[]</code> and <code>delete[]</code> to catch memory leaks and double deletes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="report">
+      <div class="wrap">
+        <h2>Report</h2>
+        <p class="section-intro">Our latest report (Milestone 3, November 2026): vision, background and related work, design norms, success criteria with progress at each milestone, system architecture, testing, and evaluation with student feedback.</p>
+        <p><a class="button plain" href="report.html">Read the project report</a></p>
+      </div>
+    </section>
+
+    <section id="presentation">
+      <div class="wrap">
+        <h2>Status presentation</h2>
+        <p class="section-intro">Our mid-project status presentation (December 2026), with a live demo of the tutorial and the three worlds.</p>
+        <p>
+          <a class="button plain" href="assets/MineCode-status-presentation.pdf">Slides (PDF)</a>
+          <a class="button plain" href="assets/MineCode-status-presentation.pptx">Slides with speaker notes (PowerPoint)</a>
+        </p>
+        <div class="slides">
+          <img src="assets/slide-1.png" alt="Slide 1: MineCode, a C++ practice game" width="1281" height="720" loading="lazy">
+          <img src="assets/slide-2.png" alt="Slide 2: Our vision" width="1281" height="720" loading="lazy">
+          <img src="assets/slide-3.png" alt="Slide 3: Design norms: transparency, caring, trust" width="1281" height="720" loading="lazy">
+          <img src="assets/slide-4.png" alt="Slide 4: Problems we encountered" width="1281" height="720" loading="lazy">
+          <img src="assets/slide-5.png" alt="Slide 5: Demo" width="1281" height="720" loading="lazy">
+          <img src="assets/slide-6.png" alt="Slide 6: Questions and the game's web address" width="1281" height="720" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MineCode · Senior project by John Zhan and Ben Li · Calvin University, 2026</span>
+      <span><a href="https://computing.calvin.edu/">Department of Computer Science</a> · <a href="https://mine-code-one.vercel.app">Play MineCode</a></span>
+    </div>
+  </footer>
+</body>
+</html>
